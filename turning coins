@@ -1,0 +1,43 @@
+//硬币翻转
+#define _CRT_SECURE_NO_WARNINGS 1
+
+#include<stdio.h>
+
+#include<stdlib.h>
+
+int main() {
+
+	int n = 0;
+
+	int* a = malloc(n * sizeof(int));
+
+	scanf("%d", &n);
+
+	printf("%d\n", n);
+
+	for (int i = 0;i < n;i++) {
+
+		a[i] = 0;
+	}
+
+	for (int temp = 0;temp < n;temp++) {
+
+		for (int temp1 = 0;temp1 < n;temp1++) {
+
+			if (temp1==temp) {
+
+				printf("%d", a[temp1]);
+
+				continue;
+			}
+
+			a[temp1] = (a[temp1] + 1) % 2;
+
+			printf("%d", a[temp1]);
+		}
+
+		printf("\n");
+	}
+
+	return 0;
+}
