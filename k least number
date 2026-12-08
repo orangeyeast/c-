@@ -1,0 +1,67 @@
+//第k小整数
+
+#define _CRT_SECURE_NO_WARNINGS 1
+
+#include<stdio.h>
+
+#include<stdlib.h>
+
+int cmp(const void* a, const void* b);
+
+int main() {
+
+	int n = 0;
+
+	int k = 0;
+
+	scanf("%d %d", &n,&k);
+
+	int* a = malloc(n * sizeof(int));
+
+	for (int i = 0;i < n;i++) {
+
+		scanf("%d", &a[i]);
+	}
+
+	qsort(a, n, sizeof(int), cmp);
+
+	int count = 1;
+
+	int i1 = 0;
+
+	for (int i = 1;i < n;i++) {
+
+		if (count == k) {
+
+			i1 = i;
+
+			break;
+		}
+
+		if (a[i]!=a[i-1]) {
+
+			count++;
+		}
+	}
+
+	if (count==k) {
+
+		printf("%d", a[i1 - 1]);
+	}
+
+	else {
+
+		printf("NO RESULT");
+	}
+
+	return 0;
+}
+
+int cmp(const void* a, const void* b) {
+
+	int x = *(const int*)a;
+
+	int y = *(const int*)b;
+
+	return (x > y) - (x < y);
+}
