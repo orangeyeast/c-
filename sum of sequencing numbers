@@ -1,0 +1,86 @@
+//连续正整数和
+
+#define _CRT_SECURE_NO_WARNINGS 1
+
+#include<stdio.h>
+
+#include<stdlib.h>
+
+typedef struct {
+
+	int left;
+
+	int right;
+
+}number;
+
+int cmp(const void* a, const void* b) {
+
+	const number* x = (const number*)a;
+
+	const number* y = (const number*)b;
+
+	return ((x->left) > (y->left)) - ((x->left) < (y->left));
+}
+
+int main() {
+
+	int M = 0;
+
+	scanf("%d", &M);
+
+	number total[2000000];
+
+	int count = 0;
+
+	for (int m = 2;m <= M-1;m++) {
+
+		if (M%m==0) {
+
+			if ((M/m)%2==1) {
+
+				if (m - ((M / m) - 1) / 2 >= 1) {
+
+					total[count].left = m - ((M / m) - 1) / 2;
+
+					total[count].right = m + ((M / m) - 1) / 2;
+
+					count++;
+				}
+			}
+
+			if(m%2==1) {
+
+				if (((m-1)/2-(M/m)+1>=1)) {
+
+					total[count].left = (m - 1) / 2 - (M / m) + 1;
+
+					total[count].right = (m + 1) / 2 + (M / m) - 1;
+
+					count++;
+
+				}
+
+			}
+
+		}
+	}
+
+	if (M%2==1) {
+
+		total[count].left = (M - 1) / 2;
+
+		total[count].right = (M + 1) / 2;
+
+		count++;
+	}
+
+	qsort(total, count, sizeof(number), cmp);
+
+	for (int i = 0;i < count;i++) {
+
+		printf("%d %d\n", total[i].left, total[i].right);
+	}
+
+	return 0;
+}
