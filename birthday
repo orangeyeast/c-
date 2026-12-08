@@ -1,0 +1,67 @@
+//生日
+
+#define _CRT_SECURE_NO_WARNINGS 1
+
+#include<stdio.h>
+
+#include<stdlib.h>
+
+#include<string.h>
+
+typedef struct {
+
+	char* name[25];
+
+	int year;
+
+	int month;
+
+	int day;
+
+	int id;
+
+}birthday;
+
+int cmp(const void* a, const void* b) {
+
+	const birthday *x= a;
+
+	const birthday *y= b;
+
+	if (x->year != y->year) return x->year - y->year;
+	
+	if (x->month != y->month) return x->month - y->month;
+
+	if (x->day != y->day) return x->day - y->day;
+
+	return y->id - x->id;
+
+}
+
+
+int main() {
+
+	int n = 0;
+
+	scanf("%d", &n);
+
+	birthday number[105];
+
+	for (int i = 0;i < n;i++) {
+
+		scanf("%s", number[i].name);
+
+		scanf("%d %d %d", &number[i].year, &number[i].month, &number[i].day);
+
+		number[i].id = i;
+	}
+
+	qsort(number,n,sizeof(birthday),cmp);
+
+	for (int i = 0;i < n;i++) {
+
+		printf("%s\n", number[i].name);
+	}
+
+	return 0;
+}
