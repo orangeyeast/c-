@@ -1,0 +1,110 @@
+//红牌
+
+#define _CRT_SECURE_NO_WARNINGS 1
+
+#include<stdio.h>
+
+#include<stdlib.h>
+
+int main() {
+
+	int n = 0;
+
+	int m = 0;
+
+	scanf("%d %d", &n, &m);
+
+	int** a = malloc(m * sizeof(*a));
+
+	if (!a) {
+
+		return 1;
+
+	}
+
+	for (int i = 0;i < m;i++) {
+
+		a[i] = malloc(n*sizeof(a[i]));
+
+		if (!a[i]) {
+
+			for (int k = 0; k < i; k++) {
+
+				free(a[k]);
+			}
+
+			free(a);
+
+			return 1;
+		}
+
+		for (int i1 = 0;i1 < n;i1++) {
+
+			scanf("%d", &a[i][i1]);
+		}
+	}
+
+	int** dp = malloc(m * sizeof(*dp));
+
+	if (!a)return 1;
+
+	for (int k = 0;k < m;k++) {
+
+		dp[k] = malloc(n * sizeof(dp[k]));
+
+		if (!dp[k]) {
+
+			for (int i1 = 0;i1<k; i1++) free(dp[k]);
+
+			free(dp);
+
+			for (int k = 0; k < m; k++) free(a[k]);
+
+			free(a);
+
+			return 1;
+		}
+	}
+
+	for (int temp = 0;temp < m;temp++) {
+
+		dp[temp][0] = a[temp][0];
+	}
+
+	for (int temp1 = 1;temp1 < n;temp1++) {
+
+		for (int temp2 = 0;temp2 < m;temp2++) {
+
+			int prev = temp2-1;
+
+			if (temp2==0) {
+
+				prev = m - 1;
+			}
+
+			int best = dp[temp2][temp1-1];
+
+			if (dp[prev][temp1-1]<best) {
+
+				best = dp[prev][temp1 - 1];
+			}
+
+			dp[temp2][temp1] = best + a[temp2][temp1];
+			
+		}
+	}
+
+	int answer = 200000000;
+
+	for (int temp = 0;temp < m;temp++) {
+		if (dp[temp][n-1]<answer) {
+
+			answer=dp[temp][n - 1];
+		}
+
+	}
+
+	printf("%d", answer);
+
+	return 0;
+}
