@@ -1,0 +1,50 @@
+//最大子序列
+
+#define _CRT_SECURE_NO_WARNINGS 1
+
+#include<stdio.h>
+
+#include<stdlib.h>
+
+int main(){
+
+    int n = 0;
+
+    scanf("%d", &n);
+
+    int number[200005] = { 0 };
+
+    for (int i = 0;i < n;i++) {
+
+        scanf("%d", &number[i]);
+
+    }
+
+    int* answer = malloc(sizeof(int) * n);
+
+    answer[0] = number[0];
+
+    int max = answer[0];
+
+    for (int temp = 1;temp < n;temp++) {
+
+        if (answer[temp-1]+number[temp]>number[temp]) {
+
+            answer[temp] = answer[temp - 1] + number[temp];
+        }
+
+        if(answer[temp - 1] + number[temp] <= number[temp]){
+
+            answer[temp] = number[temp];
+        }
+
+        if (answer[temp]>max) {
+
+            max = answer[temp];
+        }
+    }
+
+    printf("%d", max);
+
+    return 0;
+}
