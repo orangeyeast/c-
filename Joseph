@@ -1,0 +1,53 @@
+//约瑟夫
+
+#define _CRT_SECURE_NO_WARNINGS 1
+
+#include<stdio.h>
+
+#include<stdlib.h>
+
+int main() {
+
+	int k = 0;
+
+	scanf("%d",&k);
+
+	int temp = 1+k;
+
+	int number = 0;
+
+	int start = 0;
+
+	while (1) {
+
+		int pos = (start+temp-1) % (2 * k - number);
+
+		if (pos<=k-1) {
+
+			temp++;
+
+			number = 0;
+
+			start = 0;
+
+			continue;
+		}
+
+		else {
+
+			number++;
+
+			start = pos;
+
+			if (number == k) {
+
+				break;
+			}
+
+		}
+	}
+
+	printf("%d", temp);
+
+	return 0;
+}
