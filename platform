@@ -1,0 +1,102 @@
+//平台
+
+#define _CRT_SECURE_NO_WARNINGS 1
+
+#include<stdio.h>
+
+#include<stdlib.h>
+
+typedef struct {
+
+	int H;
+
+	int x;
+
+	int y;
+
+	int id;
+
+}flat;
+
+int cmp_height(const void* a, const void* b) {
+
+	const flat* x = a;
+
+	const flat* y = b;
+
+	if (x->H > y->H)return -1;
+
+	if (x->H < y->H)return 1;
+
+	if (x->H == y->H) {
+
+		if (x->id < y->id) {
+
+			return -1;
+		}
+
+		else {
+
+			return 1;
+		}
+	}
+}
+
+int main() {
+
+	int n = 0;
+
+	scanf("%d", &n);
+
+	flat number[1005];
+
+	int answer[1005][2] = { 0 };
+
+	for (int i = 0;i < n;i++) {
+
+		scanf("%d %d %d", &number[i].H, &number[i].x, &number[i].y);
+
+		number[i].id = i;
+	}
+
+	qsort(number, n, sizeof(flat), cmp_height);
+
+	for (int i = 0;i < n;i++) {
+
+		int answerLeft = 0;
+
+		int answerRight = 0;
+
+		for (int j = i + 1;j < n;j++) {
+
+			if (number[j].H>=number[i].H) {
+
+				continue;
+
+			}
+
+			if (!answerLeft && number[j].x < number[i].x && number[i].x < number[j].y) {
+
+				answerLeft = number[j].id + 1;
+
+			}
+			if (!answerRight && number[j].x < number[i].y && number[i].y < number[j].y) {
+
+				answerRight = number[j].id + 1;
+			}
+
+			if (answerRight && answerLeft ) break;
+		}
+
+		answer[number[i].id][0] = answerLeft;
+
+		answer[number[i].id][1] = answerRight;
+	}
+
+	for (int i = 0;i < n;i++) {
+
+		printf("%d %d\n", answer[i][0], answer[i][1]);
+	}
+
+	return 0;
+}
